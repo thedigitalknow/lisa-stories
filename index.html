@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lisa Stories</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ff5c8a">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#ffe3ee,#e6e0ff);font-family:system-ui,sans-serif;color:#3b2a4f;padding:env(safe-area-inset-top) 18px 40px}
+h1{text-align:center;margin:28px 0 4px;font-size:30px}
+p.sub{text-align:center;margin:0 0 24px;color:#7b6a92}
+#list{max-width:520px;margin:0 auto;display:grid;gap:16px}
+a.card{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(120,80,160,.15)}
+.em{font-size:44px;width:70px;height:70px;border-radius:18px;background:#fff0f6;display:flex;align-items:center;justify-content:center;flex:none}
+.t{font-weight:700;font-size:19px}.d{font-size:14px;color:#7b6a92;margin-top:4px}
+.go{margin-left:auto;background:#ff5c8a;color:#fff;border-radius:30px;padding:10px 16px;font-weight:700;font-size:14px;flex:none}
+</style>
+</head>
+<body>
+<h1>Lisa Stories</h1>
+<p class="sub">Tap a story to play</p>
+<div id="list"></div>
+<script>
+/* New story = add ONE line here, at the bottom */
+const STORIES=[
+ {file:'lisa_ants.html',emoji:'🐜',title:'Lisa and the Tiny Ants',desc:'Sharing, kindness and a sugar machine'},
+];
+document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc}</div></div><div class="go">▶ Play</div></a>`).join('');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
