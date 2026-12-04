@@ -28,8 +28,14 @@ a.card{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22
 /* New story = add ONE line here, at the bottom */
 const STORIES=[
  {file:'lisa_ants.html',emoji:'🐜',title:'Lisa and the Tiny Ants',desc:'Sharing, kindness and a sugar machine'},
+ {file:'lisa_coffeehouse.html',emoji:'☕',title:'Lisa Coffeehouse'},
+ {file:'lisa_coffeehousenormaltalk.html',emoji:'💬',title:'Lisa Coffeehouse Normal Talk'},
+ {file:'lisa_deepbaby.html',emoji:'🎬',title:'Lisa Deep Baby'},
+ {file:'lisa_lamp.html',emoji:'💡',title:'Lisa Lamp'},
+ {file:'lisa_littleplant.html',emoji:'🌱',title:'Lisa Little Plant'},
+ {file:'lisa_schoolway.html',emoji:'🎒',title:'Lisa School Way'},
 ];
-document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc}</div></div><div class="go">▶ Play</div></a>`).join('');
+document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc||'Tap to play'}</div></div><div class="go">▶ Play</div></a>`).join('');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
