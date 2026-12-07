@@ -39,6 +39,7 @@ const STORIES=[
  {file:'seventw/lisa_space.html',emoji:'🚀',title:'Lisa Space'},
  {file:'seventw/lisa_space_alien.html',emoji:'👽',title:'Lisa Space Alien'},
  {file:'seventw/lisa_true_value.html',emoji:'💎',title:'Lisa True Value'},
+ {file:'seventw/the_fire_circle.html',emoji:'🚀💎',title:'the_fire_circle'},
 ];
 document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc||'Tap to play'}</div></div><div class="go">▶ Play</div></a>`).join('');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
