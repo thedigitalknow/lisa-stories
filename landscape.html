@@ -32,6 +32,7 @@ const STORIES=[
  {file:'seventw/lisa_and_the_weak_eagle.html',emoji:'🦅',title:'Lisa and the Weak Eagle'},
  {file:'seventw/lisa_cake_factory2.html',emoji:'🍰',title:'Lisa Cake Factory (Landscape)'},
  {file:'seventw/lisa_vs_3_prisoners.html',emoji:'⛓️',title:'Lisa vs 3 Prisoners'},
+  {file:'seventw/the_fire_circle.html',emoji:'⛓️',title:'the_fire_circle'},
 ];
 document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc||'Tap to play'}</div></div><div class="go">▶ Play</div></a>`).join('');
 try{screen.orientation.lock('landscape')}catch(e){}
