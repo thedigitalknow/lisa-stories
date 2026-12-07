@@ -27,13 +27,20 @@ a.card{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22
 <script>
 /* New story = add ONE line here, at the bottom */
 const STORIES=[
- {file:'lisa_ants.html',emoji:'🐜',title:'Lisa and the Tiny Ants',desc:'Sharing, kindness and a sugar machine'},
- {file:'lisa_coffeehouse.html',emoji:'☕',title:'Lisa Coffeehouse'},
- {file:'lisa_coffeehousenormaltalk.html',emoji:'💬',title:'Lisa Coffeehouse Normal Talk'},
  {file:'lisa_deepbaby.html',emoji:'🎬',title:'Lisa Deep Baby'},
- {file:'lisa_lamp.html',emoji:'💡',title:'Lisa Lamp'},
- {file:'lisa_litlleplant.html',emoji:'🌱',title:'Lisa Little Plant'},
- {file:'lisa_schoolway.html',emoji:'🎒',title:'Lisa School Way'},
+ {file:'seventw/lisa_cake_factory.html',emoji:'🎂',title:'Lisa Cake Factory'},
+ {file:'seventw/lisa_cloud.html',emoji:'☁️',title:'Lisa Cloud'},
+ {file:'seventw/lisa_crayon_world.html',emoji:'🖍️',title:'Lisa Crayon World'},
+ {file:'seventw/lisa_cycle_factory.html',emoji:'🚲',title:'Lisa Cycle Factory'},
+ {file:'seventw/lisa_lost_penguin.html',emoji:'🐧',title:'Lisa Lost Penguin'},
+ {file:'seventw/lisa_rain_dog.html',emoji:'🐶',title:'Lisa Rain Dog'},
+ {file:'seventw/lisa_space.html',emoji:'🚀',title:'Lisa Space'},
+ {file:'seventw/lisa_space_alien.html',emoji:'👽',title:'Lisa Space Alien'},
+ {file:'seventw/lisa_true_value.html',emoji:'💎',title:'Lisa True Value'},
+ /* Landscape stories (last 3) */
+ {file:'seventw/lisa_and_the_weak_eagle.html',emoji:'🦅',title:'Lisa and the Weak Eagle',desc:'Landscape'},
+ {file:'seventw/lisa_cake_factory2.html',emoji:'🍰',title:'Lisa Cake Factory (Landscape)',desc:'Landscape'},
+ {file:'seventw/lisa_vs_3_prisoners.html',emoji:'⛓️',title:'Lisa vs 3 Prisoners',desc:'Landscape'},
 ];
 document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc||'Tap to play'}</div></div><div class="go">▶ Play</div></a>`).join('');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
