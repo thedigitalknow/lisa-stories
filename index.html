@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,6 +27,7 @@ a.card{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22
 <p class="sub">Tap a story to play</p>
 <a class="switch" href="landscape.html">🌄 Landscape Stories →</a>
 <div id="list"></div>
+
 <script>
 /* New story = add ONE line here, at the bottom */
 const STORIES=[
@@ -40,8 +42,18 @@ const STORIES=[
  {file:'seventw/lisa_space_alien.html',emoji:'👽',title:'Lisa Space Alien'},
  {file:'seventw/lisa_true_value.html',emoji:'💎',title:'Lisa True Value'},
  {file:'seventw/the_fire_circle.html',emoji:'🚀💎',title:'the_fire_circle'},
+
+ /* 6 NEW STORIES */
+ {file:'seventw/lisa_and_lamb.html',emoji:'🐑',title:'Lisa and Lamb'},
+ {file:'seventw/lisa_and_the_secret_world_of_ants.html',emoji:'🐜',title:'Lisa and the Secret World of Ants'},
+ {file:'seventw/lisa_and_the_secret_world_of_fireflies.html',emoji:'✨',title:'Lisa and the Secret World of Fireflies'},
+ {file:'seventw/lisa_ants_landscape.html',emoji:'🐜',title:'Lisa Ants Landscape'},
+ {file:'seventw/lisa_donut_factory.html',emoji:'🍩',title:'Lisa Donut Factory'},
+ {file:'seventw/lisa_frozen_minute.html',emoji:'❄️',title:'Lisa Frozen Minute'}
 ];
+
 document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc||'Tap to play'}</div></div><div class="go">▶ Play</div></a>`).join('');
+
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
