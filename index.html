@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,6 +54,34 @@ const STORIES=[
 document.getElementById('list').innerHTML=STORIES.map(s=>`<a class="card" href="${s.file}"><div class="em">${s.emoji}</div><div><div class="t">${s.title}</div><div class="d">${s.desc||'Tap to play'}</div></div><div class="go">▶ Play</div></a>`).join('');
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+
+<script>
+(()=>{
+  const WANT = location.pathname.includes('landscape') ? 'landscape' : 'portrait';
+  let player = null;
+  const rotate = async () => { try { await screen.orientation.lock(WANT); } catch(e){} };
+  rotate();
+
+  document.addEventListener('click', async e => {
+    const card = e.target.closest('a.card');
+    if (!card) return;
+    e.preventDefault();
+    if (player) return;
+    try { await document.documentElement.requestFullscreen({navigationUI:'hide'}); } catch(e){}
+    await rotate();
+    player = document.createElement('iframe');
+    player.src = card.href;
+    player.allow = 'autoplay; fullscreen';
+    player.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#000';
+    document.body.appendChild(player);
+    history.pushState({play:1}, '');
+  });
+
+  addEventListener('popstate', () => {
+    if (player) { player.remove(); player = null; rotate(); }
+  });
+})();
 </script>
 </body>
 </html>
